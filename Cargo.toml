@@ -1,0 +1,16 @@
+[package]
+name = "ssh-goof"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The core SSH engine
+russh = { version = "0.56.0", default-features = false, features = ["aws-lc-rs", "flate2"] }
+# Pins the key handling to a stable version
+ssh-key = { version = "0.6.6", features = ["encryption", "ed25519"] }
+# Async runtime
+tokio = { version = "1.37", features = ["full"] }
+# Error handling
+anyhow = "1.0"
+ratatui = "0.30.0"
+rand = "0.9.2"
